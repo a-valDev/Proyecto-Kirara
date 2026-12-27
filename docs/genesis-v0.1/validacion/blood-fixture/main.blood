@@ -1,0 +1,14 @@
+namespace kirara_preflight
+
+fn next_tick(tick: u64) -> u64 {
+    tick + 1
+}
+
+test "tick advances exactly once" {
+    assert next_tick(0) == 1
+    assert next_tick(42) == 43
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("KIRARA_PREFLIGHT_OK\n")?
+}

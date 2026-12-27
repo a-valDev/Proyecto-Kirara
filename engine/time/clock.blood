@@ -1,0 +1,86 @@
+namespace kirara
+
+@derive(Copy)
+struct DualClock {
+    active_ms: u64,
+    committed_ticks: u64,
+    paused: bool,
+}
+
+fn new_clock() -> DualClock {
+    DualClock {
+        active_ms: 0,
+        committed_ticks: 0,
+        paused: false,
+    }
+}
+
+fn set_paused(clock: DualClock, paused: bool) -> DualClock {
+    DualClock {
+        active_ms: clock.active_ms,
+        committed_ticks: clock.committed_ticks,
+        paused: paused,
+    }
+}
+
+fn advance_clock(clock: DualClock, elapsed_ms: u64) -> DualClock {
+    if clock.paused {
+        return clock
+    }
+
+    let remaining = 86400000 - clock.active_ms
+
+    let accepted = if elapsed_ms > remaining {
+        remaining
+    } else {
+        elapsed_ms
+    }
+
+    DualClock {
+        active_ms: clock.active_ms + accepted,
+        committed_ticks: clock.committed_ticks,
+        paused: false,
+    }
+}
+
+fn pending_ticks(clock: DualClock) -> u64 {
+    biological_tick(clock.active_ms) - clock.committed_ticks
+}
+
+fn commit_tick(clock: DualClock) -> DualClock {
+    if clock.paused || pending_ticks(clock) == 0 {
+        return clock
+    }
+
+    DualClock {
+        active_ms: clock.active_ms,
+        committed_ticks: clock.committed_ticks + 1,
+        paused: false,
+    }
+}
+
+fn is_finished(clock: DualClock) -> bool {
+    clock.committed_ticks == 1051200
+}
+
+test "clock advances and pauses correctly" {
+    let clock = new_clock()
+    let running = advance_clock(clock, 1000)
+
+    assert pending_ticks(running) == 12
+
+    let committed = commit_tick(running)
+    assert pending_ticks(committed) == 11
+
+    let paused = set_paused(committed, true)
+    let frozen = advance_clock(paused, 5000)
+
+    assert frozen.active_ms == 1000
+    assert frozen.committed_ticks == 1
+
+    let resumed = set_paused(frozen, false)
+    let advanced = advance_clock(resumed, 1000)
+
+    assert advanced.active_ms == 2000
+    assert is_finished(advanced) == false
+}

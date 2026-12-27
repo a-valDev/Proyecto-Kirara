@@ -1,0 +1,197 @@
+namespace kirara
+
+@derive(Copy)
+struct WorldSpec {
+    width: u64,
+    height: u64,
+    tile_size: u64,
+    seed: u64,
+    temperature: u64,
+}
+
+@derive(Copy)
+struct Position {
+    x: u64,
+    y: u64,
+}
+
+@derive(Copy)
+enum RegionType {
+    NutrientRich,
+    Normal,
+    Scarce,
+}
+
+@derive(Copy)
+struct WorldTile {
+    x: u64,
+    y: u64,
+    terrain: RegionType,
+    plant_energy: u64,
+    biomass: u64,
+}
+
+struct World {
+    spec: WorldSpec,
+    tiles: Vec<WorldTile>,
+}
+
+fn default_world_spec() -> WorldSpec {
+    WorldSpec {
+        width: 256,
+        height: 256,
+        tile_size: 8,
+        seed: 42,
+        temperature: 20,
+    }
+}
+
+fn valid_world_spec(spec: WorldSpec) -> bool {
+    if spec.width < 64 || spec.width > 1024 {
+        return false
+    }
+
+    if spec.height < 64 || spec.height > 1024 {
+        return false
+    }
+
+    if spec.tile_size < 8 || spec.tile_size > 64 {
+        return false
+    }
+
+    if spec.width % spec.tile_size != 0 {
+        return false
+    }
+
+    if spec.height % spec.tile_size != 0 {
+        return false
+    }
+
+    return spec.temperature <= 40
+}
+
+fn world_contains(spec: WorldSpec, position: Position) -> bool {
+    return position.x < spec.width * 1000 &&
+        position.y < spec.height * 1000
+}
+
+fn tile_index(spec: WorldSpec, position: Position) -> Option<u64> {
+    if !valid_world_spec(spec) || !world_contains(spec, position) {
+        return .None
+    }
+
+    let scale = spec.tile_size * 1000
+    let column = position.x / scale
+    let row = position.y / scale
+    let columns = spec.width / spec.tile_size
+
+    return .Some(row * columns + column)
+}
+
+fn initial_tile(spec: WorldSpec, x: u64, y: u64) -> WorldTile {
+
+    let region_x = x / 4
+    let region_y = y / 4
+
+    let value = (
+        (spec.seed % 997) * 17 +
+        region_x * 31 +
+        region_y * 73
+    ) % 100
+
+    let terrain: RegionType = if value < 25 {
+        .NutrientRich
+    } else {
+        if value < 75 {
+            .Normal
+        } else {
+            .Scarce
+        }
+    }
+
+    let energy: u64 = match terrain {
+        .NutrientRich => 90,
+        .Normal => 50,
+        .Scarce => 10,
+    }
+
+    WorldTile {
+        x: x,
+        y: y,
+        terrain: terrain,
+        plant_energy: energy,
+        biomass: 0,
+    }
+}
+
+fn create_world(spec: WorldSpec) -> Option<World> {
+    if !valid_world_spec(spec) {
+        return .None
+    }
+
+    let columns = spec.width / spec.tile_size
+    let rows = spec.height / spec.tile_size
+
+    let tiles: Vec<WorldTile> = []
+
+    for y in 0..rows {
+        for x in 0..columns {
+            tiles.push(initial_tile(spec, x, y))
+        }
+    }
+
+    return .Some(World {
+        spec: spec,
+        tiles: tiles,
+    })
+}
+
+fn world_preflight() -> bool {
+    let spec = default_world_spec()
+
+    match create_world(spec) {
+        .Some(world) => {
+            if world.tiles.len() != 1024 {
+                return false
+            }
+
+            return world.tiles[0].plant_energy <= 100 &&
+                world.tiles[1023].biomass == 0 &&
+                tile_index(world.spec, Position {
+                    x: 255999,
+                    y: 255999,
+                }) == .Some(1023)
+        },
+        .None => false,
+    }
+}
+
+test "world creation and initial resources" {
+    assert world_preflight() == true
+}
+
+test "world coordinate boundaries" {
+    let spec = default_world_spec()
+
+    assert tile_index(spec, Position {
+        x: 0,
+        y: 0,
+    }) == .Some(0)
+
+    assert tile_index(spec, Position {
+        x: 256000,
+        y: 0,
+    }) == .None
+}
+
+test "reject invalid world dimensions" {
+    let spec = WorldSpec {
+        width: 0,
+        height: 256,
+        tile_size: 8,
+        seed: 42,
+        temperature: 20,
+    }
+
+    assert valid_world_spec(spec) == false
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kirara.invalid/schemas/ai-proposal-v1",
+  "type": "object",
+  "properties": {
+    "strategy": {
+      "type": "string",
+      "enum": [
+        "forage",
+        "scout",
+        "defend",
+        "hunt",
+        "regroup",
+        "cooperate",
+        "wait"
+      ]
+    },
+    "goal": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "none"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "region"
+            },
+            "position": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1024000
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1024000
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "colony"
+            },
+            "colony_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "colony_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "queen",
+        "scout",
+        "forager",
+        "guard",
+        "hunter",
+        "breeder",
+        "repair",
+        "any"
+      ]
+    },
+    "budget_units": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 160
+    }
+  },
+  "required": [
+    "strategy",
+    "goal",
+    "role",
+    "budget_units"
+  ],
+  "additionalProperties": false
+}

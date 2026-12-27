@@ -1,0 +1,67 @@
+﻿caso,requisito,tipo,procedimiento_y_resultado_esperado,estado
+QA-RF-001,RF-001,Motor/invariantes,Crear dos mundos con igual configuración y semilla; estado inicial canónico idéntico.,PENDIENTE_IMPLEMENTACION
+QA-RF-002,RF-002,Motor/invariantes,"Rechazar dimensiones, energía o población fuera de los límites sin modificar estado.",PENDIENTE_IMPLEMENTACION
+QA-RF-003,RF-003,Motor/invariantes,En pausa no avanza el tick; paso manual incrementa exactamente uno.,PENDIENTE_IMPLEMENTACION
+QA-RF-004,RF-004,Motor/invariantes,"Cambia frecuencia de avance, no duración biológica por tick.",PENDIENTE_IMPLEMENTACION
+QA-RF-005,RF-005,Motor/invariantes,"Intervención validada, aplicada al siguiente tick y registrada.",PENDIENTE_IMPLEMENTACION
+QA-RF-006,RF-006,Motor/invariantes,No superar límite de 100 organismos iniciales; distribución reproducible.,PENDIENTE_IMPLEMENTACION
+QA-RF-007,RF-007,Motor/invariantes,Inspeccionar un organismo y comprobar datos contra snapshot.,PENDIENTE_IMPLEMENTACION
+QA-RF-008,RF-008,Motor/invariantes,Ningún organismo sale del rectángulo ni excede desplazamiento permitido.,PENDIENTE_IMPLEMENTACION
+QA-RF-009,RF-009,Motor/invariantes,Herbívoro no consume presa; carnívoro no consume planta; omnívoro ambos.,PENDIENTE_IMPLEMENTACION
+QA-RF-010,RF-010,Motor/invariantes,Ataque lejano o sin energía no produce daño.,PENDIENTE_IMPLEMENTACION
+QA-RF-011,RF-011,Motor/invariantes,Energía insuficiente reduce salud; salud cero genera una muerte única.,PENDIENTE_IMPLEMENTACION
+QA-RF-012,RF-012,Motor/invariantes,Nacimiento descuenta energía parental y respeta límite total.,PENDIENTE_IMPLEMENTACION
+QA-RF-013,RF-013,Motor/invariantes,Hijo hereda rasgos dentro de límites; semilla y padres reproducen mutación.,PENDIENTE_IMPLEMENTACION
+QA-RF-014,RF-014,Motor/invariantes,Hijo enlaza padre y generación+1; identidad nunca se reutiliza.,PENDIENTE_IMPLEMENTACION
+QA-RF-015,RF-015,Motor/invariantes,"Cambio de rol conserva identidad, dieta y pertenencia.",PENDIENTE_IMPLEMENTACION
+QA-RF-016,RF-016,Motor/invariantes,Muerte de reina produce sucesión determinista o extinción.,PENDIENTE_IMPLEMENTACION
+QA-RF-017,RF-017,Motor/invariantes,Transferencia descuenta origen; no genera energía adicional.,PENDIENTE_IMPLEMENTACION
+QA-RF-018,RF-018,Motor/invariantes,Organismo fuera de alcance no percibe señal; señal expirada desaparece.,PENDIENTE_IMPLEMENTACION
+QA-RF-019,RF-019,Motor/invariantes,Alianza requiere acuerdo bilateral; no hay ataques entre aliados.,PENDIENTE_IMPLEMENTACION
+QA-RF-020,RF-020,Integracion,Colonia A no recibe memoria ni observaciones privadas de B.,PENDIENTE_IMPLEMENTACION
+QA-RF-021,RF-021,Integracion,Actualización en A no modifica memoria de B; sobrevive checkpoint.,PENDIENTE_IMPLEMENTACION
+QA-RF-022,RF-022,Integracion,Hasta cinco colonias solicitan decisiones con contextos aislados y cola acotada.,PENDIENTE_IMPLEMENTACION
+QA-RF-023,RF-023,Integracion,"Propuesta inválida, ajena o expirada no modifica el mundo.",PENDIENTE_IMPLEMENTACION
+QA-RF-024,RF-024,Integracion,Organismo puede priorizar huida/alimentación si orden no es viable.,PENDIENTE_IMPLEMENTACION
+QA-RF-025,RF-025,Integracion,Apagar Ollama no bloquea ticks; se registra origen fallback.,PENDIENTE_IMPLEMENTACION
+QA-RF-026,RF-026,Integracion,Auditar decisión desde inspector; no mostrar razonamiento interno del modelo.,PENDIENTE_IMPLEMENTACION
+QA-RF-027,RF-027,Integracion,Cambio de proveedor en pausa queda registrado; no cambia reglas biológicas.,PENDIENTE_IMPLEMENTACION
+QA-RF-028,RF-028,UI/manual,"Cada dieta y rol visible por silueta/marca, no solo color.",PENDIENTE_IMPLEMENTACION
+QA-RF-029,RF-029,UI/manual,Seleccionar un organismo devuelve ID correcto a distintas escalas.,PENDIENTE_IMPLEMENTACION
+QA-RF-030,RF-030,UI/manual,Desconexión no muestra datos obsoletos como actuales.,PENDIENTE_IMPLEMENTACION
+QA-RF-031,RF-031,UI/manual,Valores provienen del mismo tick; se distingue orden de acción ejecutada.,PENDIENTE_IMPLEMENTACION
+QA-RF-032,RF-032,UI/manual,Estadísticas coinciden con fixture de eventos conocido.,PENDIENTE_IMPLEMENTACION
+QA-RF-033,RF-033,Integracion,"Reabrir reproduce estado y hash, incluidas RNG, colas y memoria.",PENDIENTE_IMPLEMENTACION
+QA-RF-034,RF-034,Integracion,Archivo corrupto o incompatible se rechaza sin sobreescribir original.,PENDIENTE_IMPLEMENTACION
+QA-RF-035,RF-035,Integracion,Nuevo run tiene distinto ID y mismo estado inicial restaurado.,PENDIENTE_IMPLEMENTACION
+QA-RF-036,RF-036,Integracion,Replay de mismo motor/configuración produce idéntico hash por tick.,PENDIENTE_IMPLEMENTACION
+QA-RF-037,RF-037,Integracion,Comparación alinea ticks e identifica versiones/configuración distintas.,PENDIENTE_IMPLEMENTACION
+QA-RF-038,RF-038,Integracion,Exportar solo campos seleccionados y datos del run activo.,PENDIENTE_IMPLEMENTACION
+QA-RF-039,RF-039,Integracion,Terminar proceso de motor; UI informa falla y permite restaurar snapshot válido.,PENDIENTE_IMPLEMENTACION
+QA-RF-040,RF-040,Integracion,Cancelar mantiene sesión; guardar y salir conserva checkpoint.,PENDIENTE_IMPLEMENTACION
+QA-RF-041,RF-041,Integracion,Crear mundo aun sin Ollama; indicar motivo y versión disponible.,PENDIENTE_IMPLEMENTACION
+QA-RF-042,RF-042,Integracion,"En fase 4, las dos políticas respetan los mismos límites de acción.",PENDIENTE_IMPLEMENTACION
+QA-RNF-001,RNF-001,Integracion,Instalar en Windows 11 limpio y ejecutar prueba end-to-end; Windows 10 no comprometido.,PENDIENTE_IMPLEMENTACION
+QA-RNF-002,RNF-002,Integracion,Prueba de contrato demuestra que UI no modifica estado excepto mediante comandos.,PENDIENTE_IMPLEMENTACION
+QA-RNF-003,RNF-003,Benchmark,"Medir 10 minutos; p95 tick <= 50 ms, sin pérdida de ticks; hardware y configuración registrados.",PENDIENTE_IMPLEMENTACION
+QA-RNF-004,RNF-004,Benchmark,p95 frame <= 20 ms y mediana FPS >= 58 durante ensayo de 10 min; separar render y motor.,PENDIENTE_IMPLEMENTACION
+QA-RNF-005,RNF-005,Benchmark,Deshabilitar respuesta de modelo 30 s; ticks siguen y UI responde.,PENDIENTE_IMPLEMENTACION
+QA-RNF-006,RNF-006,Benchmark,Medir RSS/working set en prueba de 30 min; medir pico IA aparte; revisar umbral con hardware.,PENDIENTE_IMPLEMENTACION
+QA-RNF-007,RNF-007,Benchmark,Carga saturada nunca rebasa límites; solicitudes caducadas liberadas.,PENDIENTE_IMPLEMENTACION
+QA-RNF-008,RNF-008,Motor/invariantes,Dos replays offline de 1000 ticks concuerdan hash por tick.,PENDIENTE_IMPLEMENTACION
+QA-RNF-009,RNF-009,Motor/invariantes,Prueba generativa de 10 000 ticks y varias semillas sin ruptura de invariantes.,PENDIENTE_IMPLEMENTACION
+QA-RNF-010,RNF-010,Motor/invariantes,Interrumpir escritura; último commit válido permanece disponible.,PENDIENTE_IMPLEMENTACION
+QA-RNF-011,RNF-011,Motor/invariantes,Intentar enlace cruzado entre runs; SQLite lo rechaza.,PENDIENTE_IMPLEMENTACION
+QA-RNF-012,RNF-012,Seguridad,Inyectar comandos/rutas en respuesta; validar rechazo y ausencia de efectos externos.,PENDIENTE_IMPLEMENTACION
+QA-RNF-013,RNF-013,Seguridad,"Mensajes ilegibles, sobredimensionados o versión incompatible se rechazan.",PENDIENTE_IMPLEMENTACION
+QA-RNF-014,RNF-014,Seguridad,Prueba sin Internet tras instalar componentes; tráfico de app no sale de máquina.,PENDIENTE_IMPLEMENTACION
+QA-RNF-015,RNF-015,Integracion,Apagar y reactivar servicio; fallback y reentrada en siguiente solicitud válida.,PENDIENTE_IMPLEMENTACION
+QA-RNF-016,RNF-016,Integracion,Matar motor en guardado; recuperación y aviso de error.,PENDIENTE_IMPLEMENTACION
+QA-RNF-017,RNF-017,UI/manual,5 usuarios de prueba completan crear/pausar/guardar sin asistencia en <= 5 min (meta).,PENDIENTE_IMPLEMENTACION
+QA-RNF-018,RNF-018,UI/manual,"Revisión escala de grises, teclado y contraste de controles.",PENDIENTE_IMPLEMENTACION
+QA-RNF-019,RNF-019,Integracion,Revisión de dependencias y tests de cada módulo; ningún ciclo de capas.,PENDIENTE_IMPLEMENTACION
+QA-RNF-020,RNF-020,Integracion,Fixture de versión anterior se migra explícitamente o rechaza con mensaje.,PENDIENTE_IMPLEMENTACION
+QA-RNF-021,RNF-021,Integracion,Inspección de log en errores y decisiones; stderr no rompe stdout IPC.,PENDIENTE_IMPLEMENTACION
+QA-RNF-022,RNF-022,Integracion,"Auditar manifest, checksums y notices antes de distribuir.",PENDIENTE_IMPLEMENTACION
+QA-RNF-023,RNF-023,Integracion,Enviar entrada de límite+1 byte; rechazo antes de deserializar. Checkpoint mayor no se guarda.,PENDIENTE_IMPLEMENTACION
+QA-RNF-024,RNF-024,Integracion,Matriz QA revisada y cero incidencias bloqueantes abiertas.,PENDIENTE_IMPLEMENTACION

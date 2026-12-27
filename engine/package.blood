@@ -1,0 +1,6 @@
+Package {
+    name: "kirara.engine"
+    version: "0.1.0"
+    entry: "kirara.main"
+    caps: [.Stdio, .Clock]
+}
