@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kirara.invalid/schemas/world-config-v1",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "seed": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1024
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1024
+    },
+    "population_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "temperature": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 40
+    },
+    "plant_regeneration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "colonies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "diet": {
+            "type": "string",
+            "enum": [
+              "herbivore",
+              "carnivore",
+              "omnivore"
+            ]
+          },
+          "population": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "name",
+          "diet",
+          "population"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 5
+    },
+    "food_zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1024000
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1024000
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 128000
+          },
+          "initial_energy_per_tile": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "position",
+          "radius",
+          "initial_energy_per_tile"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "name",
+    "seed",
+    "width",
+    "height",
+    "population_limit",
+    "temperature",
+    "plant_regeneration",
+    "colonies",
+    "food_zones"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+Package {
+    name: "kirara.preflight"
+    version: "0.1.0"
+    entry: "kirara_preflight.main"
+    caps: [.Stdio]
+}

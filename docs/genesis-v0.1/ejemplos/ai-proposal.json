@@ -1,0 +1,13 @@
+{
+  "strategy": "forage",
+  "goal": {
+    "kind": "region",
+    "position": {
+      "x": 40000,
+      "y": 50000
+    }
+  },
+  "role": "forager",
+  "budget_units": 4,
+  "summary": "Buscar alimento observado."
+}

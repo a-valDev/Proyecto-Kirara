@@ -1,0 +1,49 @@
+namespace kirara
+
+fn live_clock_probe() -> bool needs { std.sys.Clock } {
+
+    let origin = std.sys.Clock.now()
+
+    let result = loop (sample: u64 = 0, clock: DualClock = new_clock()) {
+
+        if sample == 10 {
+            break clock
+        }
+
+        std.time.sleep(std.time.Duration {
+            ns: 100000000,
+        })
+
+        let current = std.sys.Clock.now()
+
+        if current < origin {
+            return false
+        }
+
+        let elapsed_ms = (current - origin) / 1000000
+
+        if elapsed_ms < clock.active_ms || elapsed_ms > 10000 {
+            return false
+        }
+
+        let advanced = advance_clock(
+            clock,
+            elapsed_ms - clock.active_ms
+        )
+
+        let drained = loop (state: DualClock = advanced) {
+
+            if pending_ticks(state) == 0 {
+                break state
+            }
+
+            continue(commit_tick(state))
+        }
+
+        continue(sample + 1, drained)
+    }
+
+    return result.active_ms >= 900 &&
+        result.committed_ticks >= 10 &&
+        pending_ticks(result) == 0
+}

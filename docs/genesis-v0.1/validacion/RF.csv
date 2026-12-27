@@ -1,0 +1,43 @@
+﻿id,modulo,requisito,aceptacion,prioridad
+RF-001,Universos,"Crear universo con dimensiones, semilla, recursos y colonias configurables.",Crear dos mundos con igual configuración y semilla; estado inicial canónico idéntico.,M
+RF-002,Universos,Validar parámetros antes de crear o modificar el mundo.,"Rechazar dimensiones, energía o población fuera de los límites sin modificar estado.",M
+RF-003,Tiempo,"Iniciar, pausar, reanudar y avanzar un tick.",En pausa no avanza el tick; paso manual incrementa exactamente uno.,M
+RF-004,Tiempo,"Elegir velocidad 0.25x, 1x, 2x o 4x.","Cambia frecuencia de avance, no duración biológica por tick.",M
+RF-005,Universos,Sembrar alimento y alterar regeneración o temperatura desde el inspector.,"Intervención validada, aplicada al siguiente tick y registrada.",M
+RF-006,Universos,Seleccionar hasta cinco colonias y sus poblaciones iniciales.,No superar límite de 100 organismos iniciales; distribución reproducible.,M
+RF-007,Organismos,"Asignar identidad, dieta, posición, energía, salud y generación.",Inspeccionar un organismo y comprobar datos contra snapshot.,M
+RF-008,Organismos,Mover organismos según velocidad y límites del mapa.,Ningún organismo sale del rectángulo ni excede desplazamiento permitido.,M
+RF-009,Organismos,Consumir plantas o biomasa según dieta.,Herbívoro no consume presa; carnívoro no consume planta; omnívoro ambos.,M
+RF-010,Organismos,"Resolver encuentros, ataque y daño usando alcance y coste.",Ataque lejano o sin energía no produce daño.,M
+RF-011,Organismos,Aplicar metabolismo y muerte.,Energía insuficiente reduce salud; salud cero genera una muerte única.,M
+RF-012,Organismos,"Reproducir organismos con condiciones de madurez, energía y espacio.",Nacimiento descuenta energía parental y respeta límite total.,M
+RF-013,Organismos,Herencia y mutación acotada de rasgos.,Hijo hereda rasgos dentro de límites; semilla y padres reproducen mutación.,S
+RF-014,Organismos,Registrar linaje y generación.,Hijo enlaza padre y generación+1; identidad nunca se reutiliza.,S
+RF-015,Colonias,Asignar pertenencia y rol diferenciado de dieta.,"Cambio de rol conserva identidad, dieta y pertenencia.",M
+RF-016,Colonias,Designar una reina lógica y resolver sucesión.,Muerte de reina produce sucesión determinista o extinción.,M
+RF-017,Colonias,"Permitir recolectar, transportar y compartir alimento.",Transferencia descuenta origen; no genera energía adicional.,M
+RF-018,Colonias,Comunicar señales locales con alcance y caducidad.,Organismo fuera de alcance no percibe señal; señal expirada desaparece.,M
+RF-019,Colonias,"Establecer relaciones de neutralidad, alianza o conflicto.",Alianza requiere acuerdo bilateral; no hay ataques entre aliados.,S
+RF-020,IA,Construir percepción resumida exclusivamente de exploración propia.,Colonia A no recibe memoria ni observaciones privadas de B.,M
+RF-021,IA,Mantener memoria estratégica por colonia.,Actualización en A no modifica memoria de B; sobrevive checkpoint.,M
+RF-022,IA,Enviar propuestas estratégicas mediante un proveedor local compartido.,Hasta cinco colonias solicitan decisiones con contextos aislados y cola acotada.,M
+RF-023,IA,"Validar propuestas contra catálogo, objetivos, límites y vigencia.","Propuesta inválida, ajena o expirada no modifica el mundo.",M
+RF-024,IA,Distribuir órdenes a miembros y permitir supervivencia local.,Organismo puede priorizar huida/alimentación si orden no es viable.,M
+RF-025,IA,Continuar sin modelo con política de respaldo.,Apagar Ollama no bloquea ticks; se registra origen fallback.,M
+RF-026,IA,"Registrar observación, propuesta normalizada y resultado aplicado.",Auditar decisión desde inspector; no mostrar razonamiento interno del modelo.,M
+RF-027,IA,Permitir activar proveedor de reglas o proveedor local por ejecución.,Cambio de proveedor en pausa queda registrado; no cambia reglas biológicas.,M
+RF-028,Visual,"Renderizar terreno, recursos y organismos con assets 2D propios.","Cada dieta y rol visible por silueta/marca, no solo color.",M
+RF-029,Visual,"Cámara con zoom, desplazamiento y selección.",Seleccionar un organismo devuelve ID correcto a distintas escalas.,M
+RF-030,Visual,"Mostrar estados de pausa, velocidad, tick y conexión.",Desconexión no muestra datos obsoletos como actuales.,M
+RF-031,Visual,"Inspeccionar colonia, organismo y decisión reciente.",Valores provienen del mismo tick; se distingue orden de acción ejecutada.,M
+RF-032,Visual,"Mostrar curvas de población, energía, nacimientos y muertes.",Estadísticas coinciden con fixture de eventos conocido.,M
+RF-033,Persistencia,Guardar checkpoint local completo de estado.,"Reabrir reproduce estado y hash, incluidas RNG, colas y memoria.",M
+RF-034,Persistencia,Restaurar sesión validando formato y versión de reglas.,Archivo corrupto o incompatible se rechaza sin sobreescribir original.,M
+RF-035,Persistencia,Duplicar un experimento desde checkpoint sin alterar el original.,Nuevo run tiene distinto ID y mismo estado inicial restaurado.,M
+RF-036,Persistencia,Repetir un experimento usando decisiones e intervenciones registradas.,Replay de mismo motor/configuración produce idéntico hash por tick.,M
+RF-037,Persistencia,Comparar dos ejecuciones por métricas y semilla.,Comparación alinea ticks e identifica versiones/configuración distintas.,S
+RF-038,Persistencia,Exportar resumen CSV/JSON sin datos ajenos a simulación.,Exportar solo campos seleccionados y datos del run activo.,S
+RF-039,Operación,Detectar fallo de proceso y ofrecer recuperar checkpoint.,Terminar proceso de motor; UI informa falla y permite restaurar snapshot válido.,M
+RF-040,Operación,Permitir cerrar simulación con confirmación de guardado pendiente.,Cancelar mantiene sesión; guardar y salir conserva checkpoint.,M
+RF-041,Operación,Proveer modo sin IA y diagnóstico local de dependencias.,Crear mundo aun sin Ollama; indicar motivo y versión disponible.,M
+RF-042,Evolución,Seleccionar modo de política individual básica o red neuronal pequeña.,"En fase 4, las dos políticas respetan los mismos límites de acción.",S

@@ -1,0 +1,28 @@
+PASS: world-config schema valid
+PASS: ai-proposal schema valid
+PASS: protocol schema valid
+PASS: world example
+PASS: world population and bounds semantic fixture
+PASS: AI example
+PASS: IPC hello
+PASS: IPC hello_ack
+PASS: IPC command
+PASS: IPC ack
+PASS: IPC decision_request
+PASS: IPC decision_proposal
+PASS: IPC snapshot
+PASS: world rejects excessive cap
+PASS: AI rejects extra property
+PASS: AI rejects budget overflow
+PASS: protocol rejects version mismatch
+PASS: snapshot rejects excessive/malformed organisms
+PASS: SQLite version / foreign keys
+PASS: SQLite inserts world/run/lineage/checkpoint
+PASS: cross-run colony rejected
+PASS: invalid generation rejected
+PASS: invalid metric rejected
+PASS: rollback preserves committed checkpoint
+PASS: SQLite integrity
+PASS: all 66 requirements covered exactly once
+
+26 checks passed. Design artifacts only; Windows and implementation QA pending.

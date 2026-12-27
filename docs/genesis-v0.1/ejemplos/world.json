@@ -1,0 +1,76 @@
+{
+  "name": "Genesis 42",
+  "seed": "42",
+  "width": 256,
+  "height": 256,
+  "population_limit": 100,
+  "temperature": 20,
+  "plant_regeneration": 1,
+  "colonies": [
+    {
+      "name": "A",
+      "diet": "herbivore",
+      "population": 20
+    },
+    {
+      "name": "B",
+      "diet": "carnivore",
+      "population": 20
+    },
+    {
+      "name": "C",
+      "diet": "omnivore",
+      "population": 20
+    }
+  ],
+  "food_zones": [
+    {
+      "position": {
+        "x": 40000,
+        "y": 50000
+      },
+      "radius": 10000,
+      "initial_energy_per_tile": 60
+    },
+    {
+      "position": {
+        "x": 100000,
+        "y": 50000
+      },
+      "radius": 10000,
+      "initial_energy_per_tile": 60
+    },
+    {
+      "position": {
+        "x": 200000,
+        "y": 50000
+      },
+      "radius": 10000,
+      "initial_energy_per_tile": 60
+    },
+    {
+      "position": {
+        "x": 40000,
+        "y": 200000
+      },
+      "radius": 10000,
+      "initial_energy_per_tile": 60
+    },
+    {
+      "position": {
+        "x": 100000,
+        "y": 200000
+      },
+      "radius": 10000,
+      "initial_energy_per_tile": 60
+    },
+    {
+      "position": {
+        "x": 200000,
+        "y": 200000
+      },
+      "radius": 10000,
+      "initial_energy_per_tile": 60
+    }
+  ]
+}

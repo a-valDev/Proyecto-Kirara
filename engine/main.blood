@@ -1,0 +1,41 @@
+namespace kirara
+
+fn biological_tick(real_ms: u64) -> u64 {
+    if real_ms >= 86400000 {
+        return 1051200
+    }
+
+    return (real_ms * 3650) / 300000
+}
+
+test "dual time conversion" {
+    assert biological_tick(0) == 0
+    assert biological_tick(82) == 0
+    assert biological_tick(83) == 1
+    assert biological_tick(3600000) == 43800
+    assert biological_tick(86400000) == 1051200
+    assert biological_tick(86400001) == 1051200
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+
+    let clock = new_clock()
+    let running = advance_clock(clock, 1000)
+    let committed = commit_tick(running)
+
+    let paused = set_paused(committed, true)
+    let frozen = advance_clock(paused, 5000)
+
+    let resumed = set_paused(frozen, false)
+    let advanced = advance_clock(resumed, 1000)
+
+    if pending_ticks(advanced) == 23 &&
+        advanced.active_ms == 2000 &&
+        !is_finished(advanced) && live_clock_probe() && world_preflight() {
+
+        std.sys.Stdio.write_out("Project Kirara | Core preflight OK\n")?
+    }
+    else {
+        std.sys.Stdio.write_out("Project Kirara | Core preflight FAILED\n")?
+    }
+}

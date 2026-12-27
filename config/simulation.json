@@ -1,0 +1,39 @@
+{
+    "rulesVersion": "rules-v2-draft",
+    "simulation": {
+        "realDurationHours": 24,
+        "biologicalDurationYears": 10,
+        "daysPerYear": 365,
+        "timeScale": 3650,
+        "biologicalSecondsPerTick": 300,
+        "totalTicks": 1051200,
+        "pauseFreezesTime": true,
+        "permanentDeath": true,
+        "allowResurrection": false
+    },
+    "colonies": [
+        {
+            "id": "alpha",
+            "herbivoreRatio": 1.0,
+            "carnivoreRatio": 0.0
+        },
+        {
+            "id": "beta",
+            "herbivoreRatio": 0.0,
+            "carnivoreRatio": 1.0
+        },
+        {
+            "id": "gamma",
+            "herbivoreRatio": 0.5,
+            "carnivoreRatio": 0.5
+        }
+    ],
+    "intelligence": {
+        "architecture": "hive-mind",
+        "provider": "ollama",
+        "model": "qwen3:0.6b",
+        "fallback": "rules",
+        "sharedModel": true,
+        "isolatedColonyMemory": true
+    }
+}
